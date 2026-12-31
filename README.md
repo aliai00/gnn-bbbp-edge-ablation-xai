@@ -30,7 +30,7 @@ Evaluated under a **Shuffled Murcko Scaffold Split** (Train: 1,580 molecules | T
 
 > **Key Insight:** Incorporating chemical bond features via `GINEConv` accelerated convergence (reaching `0.9008` ROC-AUC by epoch 25 vs. epoch 50 for `GCN`) and achieved a higher peak ROC-AUC (`0.9121`). Because of its higher parameter capacity, `GINEConv` began overfitting after epoch 25 (`Loss: 0.1369 → 0.0916`, `AUC: 0.9008 → 0.8761`), demonstrating the necessity of **best-checkpoint restoration** prior to XAI interpretation.
 
-![ROC Comparison](gnn_edge_ablation_roc.png)
+![ROC Comparison](gnn_edge_ablation_roc.jpg)
 
 ---
 
@@ -41,7 +41,7 @@ $$\text{Importance}_i = \left\Vert{} \frac{\partial \hat{y}}{\partial x_i} \odot
 
 | Confident BBB+ Example | Confident BBB- Example |
 | :---: | :---: |
-| ![BBB+](gnn_explain_bbb_pos.png) | ![BBB-](gnn_explain_bbb_neg.png) |
+| ![BBB+](bbbp_explain_pos.svg.png) | ![BBB-](bbbp_explain_neg.svg.png) |
 
 ---
 
@@ -49,7 +49,7 @@ $$\text{Importance}_i = \left\Vert{} \frac{\partial \hat{y}}{\partial x_i} \odot
 ```text
 ├── notebooks/
 │   └── 01_GNN_BBBP_Edge_Ablation.ipynb
-├── gnn_edge_ablation_roc.png
-├── gnn_explain_bbb_pos.png
-├── gnn_explain_bbb_neg.png
+├── gnn_edge_ablation_roc.jpg
+├── bbbp_explain_pos.svg.png
+├── bbbp_explain_neg.svg.png
 └── README.md
